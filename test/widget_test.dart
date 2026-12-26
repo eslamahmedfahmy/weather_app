@@ -72,4 +72,20 @@ void main() {
     expect(find.byType(HomeScreen), findsOneWidget);
     expect(find.text('My locations'), findsOneWidget);
   });
+
+  testWidgets('typing a city filters the location cards', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const MyApp());
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('San Francisco'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'york');
+    await tester.pump();
+
+    expect(find.text('New York'), findsOneWidget);
+    expect(find.text('San Francisco'), findsNothing);
+  });
 }
